@@ -9,7 +9,7 @@ base_url: 'https://berlin.github.io'
 base_path: '/lod-theft_from_vehicles'
 
 # The filepath to the data that Jinja-RDF should load. Must include _all_ data, including vocabularies, void etc.
-dataset_path: 'data/temp/all.nt'
+dataset_path: 'data/test/all.nt'
 
 # The filepath to the base template folder
 template_path: 'templates'
@@ -75,9 +75,11 @@ themes:
 extras:
   version: "0.1"
   impressum: 'https://berlin.github.io/lod-theft_from_vehicles/impressum'
-  # If true, this triggers a query in the base template that will make
-  # site generation quite slow. Consider setting to `false` (or commenting
-  # out) while testing.
-  # Don't forget to set to `true` again for production!
-  # add_download_link: true
+  # The download links could also be computed for each page with a SPARQL query,
+  # but that would be super inefficient. Read the mapping as: for URIs starting with
+  # key, the download link is value. This means the more specific URIs need to come
+  # first.
+  download_links:
+    "https://berlin.github.io/lod-theft_from_vehicles/vocab/": "https://raw.githubusercontent.com/berlin/lod-theft_from_vehicles/main/data/vocab/tfvvoc.ttl"
+    "https://berlin.github.io/lod-theft_from_vehicles/": "https://raw.githubusercontent.com/berlin/lod-theft_from_vehicles/main/data/target/all.ttl"
 

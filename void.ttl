@@ -33,7 +33,6 @@ tfv:
     void:rootResource tfv:cube ;
     void:exampleResource tfvset:os_2026 ;
     void:exampleResource theft_event:648688b39c10abc0 ;
-    # void:exampleResource <one/or/more/example/resources> ;
     # one or more vocabularies that are used in the actual data (not just here in the void file)
     void:vocabulary cube:, crimevoc:, lorvoc:, blnal:, tfvvoc:  ;
     prov:wasGeneratedBy tfv:triplification ;
