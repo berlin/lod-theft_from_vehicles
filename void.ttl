@@ -14,6 +14,7 @@
 @prefix theft_event: <https://berlin.github.io/lod-theft_from_vehicles/theft/> .
 @prefix void: <http://rdfs.org/ns/void#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix datenregister: <https://datenregister.berlin.de/dataset/> .
 
 tfv:
     a void:Dataset ;
@@ -50,7 +51,7 @@ tfv:triplification
     a prov:Activity ;
     rdfs:label "Triplifizierung"@de ;
     rdfs:comment "Die Konvertierung des Quelldatensatzes nach RDF"@de ;
-    prov:used <https://daten.berlin.de/datensaetze/diebstahl-an-aus-kfz> ;
+    prov:used datenregister:diebstahl-an-aus-kfz ;
 .
 
 tfv:impressum
