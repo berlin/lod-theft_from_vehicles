@@ -46,6 +46,7 @@ tfvvoc:hasWayOfEntry a owl:ObjectProperty ;
 # classes
 
 tfvvoc:TheftFromVehicleEvent a owl:Class ;
+    rdfs:subClassOf blnal:Event ;
     rdfs:label "Theft from vehicle event"@en ;
     rdfs:label "Diebstahl-aus-KfZ-Ereignis"@de ;
     rdfs:isDefinedBy tfvvoc: ;
