@@ -53,7 +53,7 @@ data/test/diebstahl_aus_kfz.ttl: data/test/diebstahl_aus_kfz.csv
 	@python bin/csv2rdf.py $< > $@
 
 .PHONY: data/target/all.ttl
-data/target/all.ttl: data/test/diebstahl_aus_kfz.ttl data/static/observation_sets.ttl void.ttl
+data/target/all.ttl: data/temp/diebstahl_aus_kfz.ttl data/static/observation_sets.ttl void.ttl
 	@echo "combining $^ to $@ ..."
 	@rdfpipe -o turtle $^ > $@
 
