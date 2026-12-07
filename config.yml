@@ -9,7 +9,7 @@ base_url: 'https://berlin.github.io'
 base_path: '/lod-theft_from_vehicles'
 
 # The filepath to the data that Jinja-RDF should load. Must include _all_ data, including vocabularies, void etc.
-dataset_path: 'data/test/all.nt'
+dataset_path: 'data/temp/all.nt'
 
 # The filepath to the base template folder
 template_path: 'templates'
