@@ -52,6 +52,11 @@ data/test/diebstahl_aus_kfz.ttl: data/test/diebstahl_aus_kfz.csv
 	@echo "writing to $@ ..."
 	@python bin/csv2rdf.py $< > $@
 
+.PHONY: data/target/all.ttl
+data/target/all.ttl: data/test/diebstahl_aus_kfz.ttl data/static/observation_sets.ttl void.ttl
+	@echo "combining $^ to $@ ..."
+	@rdfpipe -o turtle $^ > $@
+
 # This target creates the RDF file that serves as the input to the static site generator.
 # All data should be merged in this file. This should include at least the VOID dataset
 # description and the actual data.
