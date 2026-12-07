@@ -22,7 +22,7 @@ tfvvoc: a owl:Ontology ;
     dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
     owl:versionInfo "0.0.1" ;
     # blnal:changelog <https://github.com/berlin/lod-energyconsumption/blob/main/data/vocab/CHANGELOG.md> ;
-    # void:dataDump <https://raw.githubusercontent.com/berlin/lod-energyconsumption/main/data/vocab/enervoc.ttl> ;
+    void:dataDump <https://raw.githubusercontent.com/berlin/lod-theft_from_vehicles/main/data/vocab/tfvvoc.ttl> ;
 .
 
 # properties
