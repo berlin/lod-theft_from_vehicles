@@ -1,0 +1,14 @@
+{% extends 'berlin.lod.statstheme/observation.html.jinja' %}
+
+{% set dimensions = [ DCT.created, BLNAL.hasStartDate, BLNAL.hasStartTime, BLNAL.hasEndDate, BLNAL.hasEndTime, LORVOC.lorRef, CRIMEVOC.hasAmountOfDamage, CRIMEVOC.wasAttempted, CRIMEVOC.hasCrimeType, TFVVOC.hasWayOfEntry, TFVVOC.hasStolenGoods ] %}
+{% set always_show_uri = [ LORVOC.lorRef, CRIMEVOC.hasCrimeType ] %}
+{% set when_date = node | rdf_property_any(BLNAL.hasStartDate) %}
+{% set when_time = node | rdf_property_any(BLNAL.hasStartTime) %}
+{% set where = node | rdf_property_any(LORVOC.lorRef) | title_any(languages=['de']) %}
+{% block breadcrumb_self %}
+  <li class="breadcrumb-item">
+    {{ title }}
+  </li>
+{% endblock breadcrumb_self %}
+
+{% block title %}{{ when_date }}T{{ when_time }}, {{ where }} ({{ title }}){% endblock title %}

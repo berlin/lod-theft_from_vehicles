@@ -1,0 +1,85 @@
+@prefix blnal: <https://berlin.github.io/lod-vocabulary/blnal/> .
+@prefix crimevoc: <https://berlin.github.io/lod-vocabulary/crimevoc/> .
+@prefix cube: <https://cube.link/> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lorvoc: <https://berlin.github.io/lod-vocabulary/lorunits/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix tfv: <https://berlin.github.io/lod-theft_from_vehicles/> .
+@prefix tfvset: <https://berlin.github.io/lod-theft_from_vehicles/set/> .
+@prefix tfvvoc: <https://berlin.github.io/lod-theft_from_vehicles/vocab/> .
+@prefix theft_event: <https://berlin.github.io/lod-theft_from_vehicles/theft/> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+tfv:
+    a void:Dataset ;
+    dct:title "Diebstahl an/aus Kfz in Berlin"@de ;
+    # dct:title "consider adding an English title"@en ;
+    dct:description """Offene Daten des Landeskriminalamts Berlin zu Diebstählen an/aus KfZ als Linked Open Data.
+    """@de ;
+    # dct:description """(English description)"""@en ;
+    dct:created "2026-11-26"^^xsd:date ;
+    dct:modified "2026-12-07"^^xsd:date ;
+    dct:publisher tfv:landeskriminalamt-berlin ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    foaf:homepage <https://github.com/berlin/lod-theft_from_vehicles> ;
+    # foaf:page <link/to/webpage/with/relevant/information> ;
+    void:dataDump <https://raw.githubusercontent.com/berlin/lod-theft_from_vehicles/main/data/target/all.ttl> ;
+    void:feature <http://www.w3.org/ns/formats/Turtle> ;
+    void:rootResource tfv:cube ;
+    void:exampleResource tfvset:os_2026 ;
+    void:exampleResource theft_event:648688b39c10abc0 ;
+    # void:exampleResource <one/or/more/example/resources> ;
+    # one or more vocabularies that are used in the actual data (not just here in the void file)
+    void:vocabulary cube:, crimevoc:, lorvoc:, blnal:, tfvvoc:  ;
+    prov:wasGeneratedBy tfv:triplification ;
+    # dct:hasVersion <https://berlinonline.github.io/lod-berlin-lor-2019/> ;
+    blnal:changelog <https://github.com/berlin/lod-theft_from_vehicles/blob/main/CHANGELOG.md> ;
+.
+
+tfv:landeskriminalamt-berlin
+    a schema:Organization ;
+    schema:name "Landeskriminalamt Berlin"@de ;
+    schema:description "LKA Berlin, LKA St 14 -Analysezentrum-"@de ;
+.
+
+tfv:triplification
+    a prov:Activity ;
+    rdfs:label "Triplifizierung"@de ;
+    rdfs:comment "Die Konvertierung des Quelldatensatzes nach RDF"@de ;
+    prov:used <https://daten.berlin.de/datensaetze/diebstahl-an-aus-kfz> ;
+.
+
+tfv:impressum
+    a blnal:ImprintPage ;
+    schema:name "Impressum"@de ;
+    schema:name "Imprint"@en ;
+    schema:description """
+## Herausgeber
+
+## Vertretungsberechtigt
+
+## Umsatzsteuer-Identifikationsnummer
+
+## Inhaltlich verantwortlich
+
+## Technischer Betrieb
+GitHub, Inc.<br/>
+github.com
+
+## Gestaltung
+
+## Technische Umsetzung
+BerlinOnline GmbH<br/>
+Open-Data-Team<br/>
+Stefan-Heym-Platz 1<br/>
+10367 Berlin<br/>
+<br/>
+E-Mail: opendata@berlin.de
+"""@de ;
+    schema:about tfv: ;
+.

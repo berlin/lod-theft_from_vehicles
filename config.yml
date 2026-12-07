@@ -1,0 +1,83 @@
+# config file for jinja-rdf
+
+# The following two settings are determined by the namespace of the data/vocab you want to serve.
+
+# The base URL of your site. If you publish via github pages, this will be something like "https://berlin.github.io"
+base_url: 'https://berlin.github.io'
+
+# The subpath of your site. If you publish via github pages, this will most likely be the name of your repository.
+base_path: '/lod-theft_from_vehicles'
+
+# The filepath to the data that Jinja-RDF should load. Must include _all_ data, including vocabularies, void etc.
+dataset_path: 'data/temp/all.nt'
+
+# The filepath to the base template folder
+template_path: 'templates'
+
+# The filepath to the output folder, where the generated site will be put (locally)
+output_path: '_site/'
+
+# RDF prefixes that can be used in the templates (in UPPERCASE) and in SPARQL queries (as is):
+# (should include the namespace of our data)
+# Additional prefixes will most likely be loaded through imported themes and do not need to be repeated here.
+prefixes:
+  blnal: https://berlin.github.io/lod-vocabulary/blnal/
+  crimevoc: https://berlin.github.io/lod-vocabulary/crimevoc/
+  cube: https://cube.link/
+  dct: http://purl.org/dc/terms/
+  foaf: http://xmlns.com/foaf/0.1/
+  lor: https://berlinonline.github.io/lod-berlin-lor/
+  lorvoc: https://berlin.github.io/lod-vocabulary/lorunits/
+  org: http://www.w3.org/ns/org#
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+  schema: https://schema.org/
+  tfv: https://berlin.github.io/lod-theft_from_vehicles/
+  tfvgoods: https://berlin.github.io/lod-theft_from_vehicles/goods/
+  tfvvoc: https://berlin.github.io/lod-theft_from_vehicles/vocab/
+  tfvtheft: https://berlin.github.io/lod-theft_from_vehicles/theft/
+  tfvwoe: https://berlin.github.io/lod-theft_from_vehicles/woe/
+  tfvset: https://berlin.github.io/lod-theft_from_vehicles/set/
+  void: http://rdfs.org/ns/void#
+  xsd: http://www.w3.org/2001/XMLSchema#
+
+# files or folders that should be copied into the generated site:
+include:
+  - assets/
+
+# a mapping from RDF classes to templates
+# values are filepaths relative to the template folder
+# (Everything not included in the mapping will use the default template.)
+class_template_mappings:
+  "void:Dataset": "berlin.lod.basetheme/dataset.html.jinja"
+  "cube:Cube": "berlin.lod.statstheme/cube.html.jinja"
+  "cube:ObservationSet": "custom_observationset.html.jinja"
+  "cube:Observation": "custom_observation.html.jinja"
+  "owl:Ontology": "berlin.lod.vocabtheme/voc_ontology.html.jinja"
+  "rdfs:Class": "berlin.lod.vocabtheme/voc_class.html.jinja"
+  "owl:Class": "berlin.lod.vocabtheme/voc_class.html.jinja"
+  "rdf:Property": "berlin.lod.vocabtheme/voc_property.html.jinja"
+  "owl:AnnotationProperty": "berlin.lod.vocabtheme/voc_property.html.jinja"
+  "owl:DatatypeProperty": "berlin.lod.vocabtheme/voc_property.html.jinja"
+  "owl:ObjectProperty": "berlin.lod.vocabtheme/voc_property.html.jinja"
+  "blnal:ImprintPage": "imprint.html.jinja"
+
+default_template: "berlin.lod.basetheme/default.html.jinja"
+
+# names (python package paths) of the themes (templates, assets and config) that should be included
+# the themes need to be available in the current python environment
+themes:
+  - berlin.lod.basetheme
+  - berlin.lod.statstheme
+  - berlin.lod.vocabtheme
+
+# extra variables that are directly available in template as {{ version }}
+extras:
+  version: "0.1"
+  impressum: 'https://berlin.github.io/lod-theft_from_vehicles/impressum'
+  # If true, this triggers a query in the base template that will make
+  # site generation quite slow. Consider setting to `false` (or commenting
+  # out) while testing.
+  # Don't forget to set to `true` again for production!
+  # add_download_link: true
+

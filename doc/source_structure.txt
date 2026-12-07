@@ -1,0 +1,156 @@
+output of csvstat on data from 2026-11-26
+  
+  1. "ANGELEGT_AM"
+
+	Type of data:          Text
+	Contains null values:  False
+	Non-null values:       64647
+	Unique values:         694
+	Longest value:         10 characters
+	Most common values:    28.09.2026 (185x)
+	                       16.03.2026 (173x)
+	                       09.02.2026 (171x)
+	                       11.03.2026 (167x)
+	                       05.10.2026 (165x)
+
+  2. "TATZEIT_ANFANG_DATUM"
+
+	Type of data:          Text
+	Contains null values:  False
+	Non-null values:       64647
+	Unique values:         694
+	Longest value:         10 characters
+	Most common values:    25.09.2026 (184x)
+	                       30.04.2026 (180x)
+	                       18.09.2026 (170x)
+	                       09.03.2026 (167x)
+	                       10.10.2026 (156x)
+
+  3. "TATZEIT_ANFANG_STUNDE"
+
+	Type of data:          Text
+	Contains null values:  False
+	Non-null values:       64647
+	Unique values:         25
+	Longest value:         5 characters
+	Most common values:    18:00 (6497x)
+	                       16:00 (5301x)
+	                       17:00 (5150x)
+	                       20:00 (4845x)
+	                       19:00 (4474x)
+
+  4. "TATZEIT_ENDE_DATUM"
+
+	Type of data:          Text
+	Contains null values:  True (excluded from calculations)
+	Non-null values:       57139
+	Unique values:         695
+	Longest value:         10 characters
+	Most common values:    None (7508x)
+	                       09.02.2026 (160x)
+	                       16.03.2026 (158x)
+	                       11.03.2026 (155x)
+	                       15.12.2025 (150x)
+
+  5. "TATZEIT_ENDE_STUNDE"
+
+	Type of data:          TimeDelta
+	Contains null values:  True (excluded from calculations)
+	Non-null values:       57093
+	Unique values:         25
+	Smallest value:        0:00:59
+	Largest value:         0:23:59
+	Sum:                   501 days, 17:58:27
+	Mean:                  0:12:39.306868
+	Most common values:    None (7554x)
+	                       0:08:59 (4882x)
+	                       0:07:59 (4760x)
+	                       0:10:59 (4427x)
+	                       0:09:59 (4205x)
+
+  6. "LOR"
+
+	Type of data:          Number
+	Contains null values:  False
+	Non-null values:       64647
+	Unique values:         541
+	Smallest value:        1100101
+	Largest value:         12601236
+	Sum:                   403725821102
+	Mean:                  6245082.078
+	Median:                6400839
+	StDev:                 3453454.92
+	Most decimal places:   0
+	Most common values:    2300418 (658x)
+	                       8100206 (600x)
+	                       2300417 (559x)
+	                       2300419 (556x)
+	                       8100314 (546x)
+
+  7. "SCHADENSHOEHE"
+
+	Type of data:          Number
+	Contains null values:  False
+	Non-null values:       64647
+	Unique values:         2956
+	Smallest value:        0
+	Largest value:         500000
+	Sum:                   71713371
+	Mean:                  1109.307
+	Median:                150
+	StDev:                 4542.42
+	Most decimal places:   0
+	Most common values:    0 (9098x)
+	                       50 (6495x)
+	                       100 (5994x)
+	                       500 (3129x)
+	                       1000 (3061x)
+
+  8. "VERSUCH"
+
+	Type of data:          Text
+	Contains null values:  False
+	Non-null values:       64647
+	Unique values:         3
+	Longest value:         9 characters
+	Most common values:    Nein (55947x)
+	                       Ja (8694x)
+	                       Unbekannt (6x)
+
+  9. "DELIKT"
+
+	Type of data:          Text
+	Contains null values:  False
+	Non-null values:       64647
+	Unique values:         2
+	Longest value:         30 characters
+	Most common values:    Schwerer Diebstahl an/aus Kfz (33298x)
+	                       Einfacher Diebstahl an/aus Kfz (31349x)
+
+ 10. "EINDRINGEN_IN_KFZ"
+
+	Type of data:          Text
+	Contains null values:  True (excluded from calculations)
+	Non-null values:       34811
+	Unique values:         13
+	Longest value:         27 characters
+	Most common values:    None (29836x)
+	                       sonstige Art (18138x)
+	                       einschlagen Seitenscheibe (8082x)
+	                       einschlagen Dreiecksfenster (4347x)
+	                       aufhebeln (1900x)
+
+ 11. "ERLANGTES_GUT"
+
+	Type of data:          Text
+	Contains null values:  True (excluded from calculations)
+	Non-null values:       52605
+	Unique values:         3249
+	Longest value:         170 characters
+	Most common values:    Kennzeichen (15718x)
+	                       None (12042x)
+	                       sonstige Sache (7266x)
+	                       Spiegel (2419x)
+	                       Karosserie- / Fahrzeugteil (2169x)
+
+Row count: 64647

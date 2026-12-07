@@ -1,0 +1,45 @@
+@prefix tfv: <https://berlin.github.io/lod-theft_from_vehicles/> .
+@prefix tfvset: <https://berlin.github.io/lod-theft_from_vehicles/set/> .
+@prefix cube: <https://cube.link/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+tfv:cube a cube:Cube ;
+    schema:name "Diebstahl an/aus Kfz in Berlin"@de ;
+    schema:name "Theft from Vehicles in Berlin"@en ;
+    schema:description """Der Datencube für Diebstahl an/aus Kfz in Berlin.
+        Jeder Diebstahl oder Diebstahlsversuch (jede Zeile aus den Quell-CSV-Datei)
+        ist als eine `Observation` modelliert. Alle `Observations` eines Jahres sind in
+        einem `ObservationSet` zusammengefasst."""@de ;
+    schema:description """The data cube for theft from vehicles Berlin.
+        Each theft or attempted theft (each line from the source CSV) is modelled as an
+        `Observation`. All `Observations` for one year are collected into one
+        `ObservationSet`."""@en ;
+    cube:observationSet 
+        tfvset:os_2025 ,
+        tfvset:os_2026 ;
+.
+
+tfvset:os_2025 a cube:ObservationSet ;
+    schema:name "Diebstahl an/aus Kfz in Berlin 2025"@de ;
+    schema:name "Theft from vehicles in Berlin in 2025"@en ;
+    schema:description """Das `ObservationSet` für Diebstahl an/aus Kfz in Berlin aus dem Jahr 2025. 
+        Jeder Diebstahl oder Diebstahlsversuch (jede Zeile aus den Quell-CSV-Datei)
+        ist als eine `Observation` modelliert."""@de ;
+    schema:description """The `ObservationSet` for theft from vehicles in Berlin from 2025. Each theft
+        or attempted theft (each line from the source CSV) is modelled as an
+        `Observation`."""@en ;
+.
+
+tfvset:os_2026 a cube:ObservationSet ;
+    schema:name "Diebstahl an/aus Kfz in Berlin 2026"@de ;
+    schema:name "Theft from vehicles in Berlin in 2026"@en ;
+    schema:description """Das `ObservationSet` für Diebstahl an/aus Kfz in Berlin aus dem Jahr 2026. 
+        Jeder Diebstahl oder Diebstahlsversuch (jede Zeile aus den Quell-CSV-Datei)
+        ist als eine `Observation` modelliert."""@de ;
+    schema:description """The `ObservationSet` for theft from vehicles in Berlin from 2026. Each theft
+        or attempted theft (each line from the source CSV) is modelled as an
+        `Observation`."""@en ;
+.
+

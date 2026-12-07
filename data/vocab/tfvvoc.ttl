@@ -1,0 +1,68 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <https://schema.org/> .
+@prefix swformats: <https://www.w3.org/ns/formats/> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix blnal: <https://berlin.github.io/lod-vocabulary/blnal/> .
+@prefix wd: <https://www.wikidata.org/entity/> .
+
+@prefix tfvvoc: <https://berlin.github.io/lod-theft_from_vehicles/vocab/> .
+
+tfvvoc: a owl:Ontology ;
+    rdfs:label "\"Diebstahl aus KfZ\"-Vokabular"@de ;
+    rdfs:label "\"Theft from Vehicle\"-Vocabulary"@en ;
+    rdfs:comment """Sammlung von Properties und Klassen zur Modellierung von Daten zum
+    Diebstahl aus Kraftfahrzeugen in Berlin"""@de ;
+    void:feature swformats:Turtle ;
+    dcterms:created "2026-11-26"^^xsd:date ;
+    # dcterms:modified "2026-06-23"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    owl:versionInfo "0.0.1" ;
+    # blnal:changelog <https://github.com/berlin/lod-energyconsumption/blob/main/data/vocab/CHANGELOG.md> ;
+    # void:dataDump <https://raw.githubusercontent.com/berlin/lod-energyconsumption/main/data/vocab/enervoc.ttl> ;
+.
+
+# properties
+
+tfvvoc:hasStolenGoods a owl:ObjectProperty ;
+    rdfs:label "stolen goods"@en ;
+    rdfs:label "erlangtes Gut"@de ;
+    rdfs:domain tfvvoc:TheftFromVehicleEvent ;
+    rdfs:range tfvvoc:TypeOfStolenGoods ;
+    rdfs:isDefinedBy tfvvoc: ;
+.
+
+tfvvoc:hasWayOfEntry a owl:ObjectProperty ;
+    rdfs:label "way of entry"@en ;
+    rdfs:label "Art des Eindringens"@de ;
+    rdfs:domain tfvvoc:TheftFromVehicleEvent ;
+    rdfs:range tfvvoc:WayOfEntry ;
+    rdfs:isDefinedBy tfvvoc: ;
+.
+
+# classes
+
+tfvvoc:TheftFromVehicleEvent a owl:Class ;
+    rdfs:label "Theft from vehicle event"@en ;
+    rdfs:label "Diebstahl-aus-KfZ-Ereignis"@de ;
+    rdfs:isDefinedBy tfvvoc: ;
+.
+
+tfvvoc:TypeOfStolenGoods a owl:Class ;
+    rdfs:label "type of stolen goods"@en ;
+    rdfs:label "Art von erlangtem Gut"@de ;
+    rdfs:isDefinedBy tfvvoc: ;
+.
+
+tfvvoc:WayOfEntry a owl:Class ;
+    rdfs:label "Way of Entry into Vehicle"@en ;
+    rdfs:label "Art des Eindringens ins KfZ"@de ;
+    rdfs:comment """Superclass for the different ways of gaining entry to a vehicle
+    (method, modus operandi)"""@en ;
+    rdfs:comment """Superklasse für die verschiedenen Arten des Eindringens in ein KfZ
+    (Begehungsweise/Modus operandi)"""@de ;
+    rdfs:isDefinedBy tfvvoc: ;
+.

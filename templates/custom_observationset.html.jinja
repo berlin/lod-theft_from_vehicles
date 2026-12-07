@@ -1,0 +1,27 @@
+{% extends 'berlin.lod.statstheme/observationset.html.jinja' %}
+
+{% set observation_query =  '''
+  SELECT ?observation ?when_date ?when_time ?lor ?lor_name
+  WHERE {
+    ?resourceUri cube:observation ?observation .
+    ?observation
+      blnal:hasStartDate ?when_date ;
+      blnal:hasStartTime ?when_time ;
+      lorvoc:lorRef ?lor .
+    ?lor schema:name ?lor_name
+  } ORDER BY DESC(?when_date) DESC(?when_time) ?lor ?observation
+'''
+%}
+
+{% block observation_list %}
+  {% for result in observation_results %}
+    <tr>
+      <td>Observation</td>
+      <td>
+        <a href="{{ result['observation'] | relative_uri }}">
+          {{ result['when_date'] }}T{{ result['when_time'] }}, {{ result['lor_name'] }}
+        </a>
+      </td>
+    </tr>
+  {% endfor %}
+{% endblock observation_list %}
